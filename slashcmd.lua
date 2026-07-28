@@ -26,6 +26,7 @@ SlashCmdList["PFDB"] = function(input, editbox)
     DEFAULT_CHAT_FRAME:AddMessage("|cff33ffcc/db|cffffffff reset |cffcccccc - " .. pfQuest_Loc["Reset Map"])
     DEFAULT_CHAT_FRAME:AddMessage("|cff33ffcc/db|cffffffff scan |cffcccccc - " .. pfQuest_Loc["Scan the server for custom items"])
     DEFAULT_CHAT_FRAME:AddMessage("|cff33ffcc/db|cffffffff query |cffcccccc - " .. pfQuest_Loc["Query the server for completed quests"])
+    DEFAULT_CHAT_FRAME:AddMessage("|cff33ffcc/db|cffffffff announce <finished|remaining|item> <on|off> |cffcccccc - " .. pfQuest_Loc["Toggle quest objective announcements"])
     return
   end
 
@@ -82,6 +83,17 @@ SlashCmdList["PFDB"] = function(input, editbox)
     pfQuest_config.debug = not pfQuest_config.debug
     DEFAULT_CHAT_FRAME:AddMessage("|cff33ffccpf|cffffffffQuest Debug Mode: " .. ( pfQuest_config.debug and "|cff33ff33ON" or "|cffff3333OFF" ))
     pfQuest:Debug("Debug Mode Changed")
+    return
+  end
+
+  -- argument: announce
+  if (arg1 == "announce") then
+    local arg2str = commandlist[2] and string.lower(commandlist[2])
+    local arg3str = commandlist[3] and string.lower(commandlist[3])
+
+    if not pfQuestAnnounce_SlashHandler(arg2str, arg3str) then
+      DEFAULT_CHAT_FRAME:AddMessage("|cff33ffccpf|cffffffffQuest: usage - /db announce <finished|remaining|item> <on|off>")
+    end
     return
   end
 

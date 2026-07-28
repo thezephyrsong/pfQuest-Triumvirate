@@ -9,6 +9,7 @@
   <Include file="..\icons.lua"/>
   <Include file="..\map.lua"/>
   <Include file="..\quest.lua"/>
+  <Include file="..\announce.lua"/>
   <Include file="..\route.lua"/>
   <Include file="..\tracker.lua"/>
   <Include file="..\browser.lua"/>

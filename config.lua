@@ -148,6 +148,15 @@ pfQuest_defconfig = {
   { text = L["Show Arrow Along Routes"],
     default = "1", type = "checkbox", config = "arrow" },
 
+  { text = L["Announce"],
+    default = nil, type = "header" },
+  { text = L["Announce Finished Quest Objectives"],
+    default = "0", type = "checkbox", config = "announceFinished" },
+  { text = L["Announce Remaining Quest Objectives"],
+    default = "0", type = "checkbox", config = "announceRemaining" },
+  { text = L["Show Item Link In Announcements"],
+    default = "1", type = "checkbox", config = "announceShowItem" },
+
   { text = L["User Data"],
     default = nil, type = "header" },
   { text = L["Reset Configuration"],
